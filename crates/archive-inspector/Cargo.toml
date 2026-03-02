@@ -1,0 +1,10 @@
+[package]
+name    = "archive-inspector"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+shared    = { path = "../shared" }
+anyhow    = { workspace = true }
+thiserror = { workspace = true }
+crc32fast = { workspace = true }

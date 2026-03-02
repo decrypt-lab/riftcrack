@@ -1,0 +1,22 @@
+[package]
+name    = "riftcrack-tests"
+version = "0.1.0"
+edition = "2021"
+
+[[test]]
+name = "integration_attack"
+
+[[test]]
+name = "integration_resume"
+
+[dependencies]
+shared            = { path = "../../crates/shared" }
+archive-inspector = { path = "../../crates/archive-inspector" }
+crypto-core       = { path = "../../crates/crypto-core" }
+checkpoint        = { path = "../../crates/checkpoint" }
+wordgen           = { path = "../../crates/wordgen" }
+orchestrator      = { path = "../../crates/orchestrator" }
+
+anyhow  = { workspace = true }
+tokio   = { workspace = true }
+tempfile = "3"

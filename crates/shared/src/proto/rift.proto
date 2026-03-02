@@ -1,0 +1,74 @@
+syntax = "proto3";
+package rift;
+
+// ─── Tipos base ──────────────────────────────────────────────────────────────
+
+message WorkChunk {
+  string chunk_id       = 1;
+  string session_id     = 2;
+  uint64 range_start    = 3;
+  uint64 range_end      = 4;
+  AttackMode mode       = 5;
+  string mask           = 6;
+  string wordlist_url   = 7;
+  bytes  archive_hash   = 8;
+  uint32 hashcat_mode   = 9;
+}
+
+message CrackResult {
+  string chunk_id     = 1;
+  string session_id   = 2;
+  bool   found        = 3;
+  string password     = 4;
+  uint64 tested       = 5;
+  double elapsed_secs = 6;
+  double mhs          = 7;
+}
+
+message ProgressUpdate {
+  string session_id   = 1;
+  string node_id      = 2;
+  uint64 tested       = 3;
+  double mhs          = 4;
+  double eta_secs     = 5;
+  string current_word = 6;
+}
+
+message NodeInfo {
+  string node_id      = 1;
+  string address      = 2;
+  uint32 cpu_cores    = 3;
+  uint64 gpu_vram_mb  = 4;
+  string gpu_name     = 5;
+  bool   has_aes_ni   = 6;
+  bool   has_avx2     = 7;
+  string engine       = 8;
+}
+
+enum AttackMode {
+  KNOWN_PLAINTEXT = 0;
+  SMART_MASK      = 1;
+  DIST_BRUTEFORCE = 2;
+  HYBRID          = 3;
+}
+
+// ─── Servicio Worker ─────────────────────────────────────────────────────────
+
+service RiftWorker {
+  rpc Register(NodeInfo)       returns (RegisterResponse);
+  rpc Attack(WorkChunk)        returns (stream ProgressUpdate);
+  rpc Stop(StopRequest)        returns (StopResponse);
+  rpc GetStatus(StatusRequest) returns (NodeStatus);
+}
+
+message RegisterResponse { bool accepted = 1; string message = 2; }
+message StopRequest      { string session_id = 1; }
+message StopResponse     { bool ok = 1; }
+message StatusRequest    { string session_id = 1; }
+message NodeStatus {
+  bool   is_cracking    = 1;
+  uint64 tested         = 2;
+  double mhs            = 3;
+  double progress_pct   = 4;
+  string current_chunk  = 5;
+}

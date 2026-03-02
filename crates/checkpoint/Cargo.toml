@@ -1,0 +1,13 @@
+[package]
+name    = "checkpoint"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+shared   = { path = "../shared" }
+rkyv     = { workspace = true }
+memmap2  = { workspace = true }
+tokio    = { workspace = true }
+anyhow   = { workspace = true }
+thiserror = { workspace = true }
+serde    = { workspace = true }

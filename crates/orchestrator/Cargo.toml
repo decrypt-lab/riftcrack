@@ -1,0 +1,21 @@
+[package]
+name    = "orchestrator"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+shared       = { path = "../shared" }
+checkpoint   = { path = "../checkpoint" }
+distributor  = { path = "../distributor" }
+archive-inspector = { path = "../archive-inspector" }
+wordgen      = { path = "../wordgen" }
+
+tokio        = { workspace = true }
+rayon        = { workspace = true }
+serde        = { workspace = true }
+serde_json   = { workspace = true }
+anyhow       = { workspace = true }
+thiserror    = { workspace = true }
+tracing      = { workspace = true }
+uuid         = { workspace = true }
+raw-cpuid    = { workspace = true }

@@ -1,0 +1,30 @@
+[package]
+name    = "worker"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "riftcrack-worker"
+path = "src/main.rs"
+
+[dependencies]
+shared         = { path = "../shared" }
+crypto-core    = { path = "../crypto-core" }
+wordgen        = { path = "../wordgen" }
+hashcat-ffi    = { path = "../hashcat-ffi" }
+distributor    = { path = "../distributor" }
+checkpoint     = { path = "../checkpoint" }
+
+tokio          = { workspace = true }
+tonic          = { workspace = true }
+prost          = { workspace = true }
+rayon          = { workspace = true }
+serde          = { workspace = true }
+serde_json     = { workspace = true }
+anyhow         = { workspace = true }
+thiserror      = { workspace = true }
+tracing        = { workspace = true }
+tracing-subscriber = { workspace = true }
+uuid           = { workspace = true }
+clap           = { workspace = true }
+tokio-stream   = { version = "0.1", features = ["net"] }

@@ -1,0 +1,90 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/riftcrack-cli",
+    "crates/orchestrator",
+    "crates/worker",
+    "crates/crypto-core",
+    "crates/hashcat-ffi",
+    "crates/checkpoint",
+    "crates/distributor",
+    "crates/wordgen",
+    "crates/archive-inspector",
+    "crates/shared",
+    "benches",
+    "tests",
+]
+
+[workspace.dependencies]
+# Async runtime
+tokio        = { version = "1",    features = ["full"] }
+tokio-uring  = { version = "0.5" }
+
+# Paralelismo
+rayon        = "1.10"
+crossbeam    = { version = "0.8", features = ["crossbeam-channel", "crossbeam-deque"] }
+
+# CLI
+clap         = { version = "4", features = ["derive", "color", "unicode"] }
+indicatif    = "0.17"
+comfy-table  = "7"
+owo-colors   = "4"
+
+# Logging
+tracing            = "0.1"
+tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
+
+# Distribución
+async-nats  = { version = "0.35", features = ["jetstream"] }
+tonic       = { version = "0.12", features = ["tls", "tls-roots"] }
+prost       = "0.13"
+
+# Serialización / Checkpointing
+rkyv      = { version = "0.7", features = ["validation", "alloc"] }
+serde     = { version = "1",   features = ["derive"] }
+serde_json = "1"
+memmap2    = "0.9"
+
+# Asignador de memoria
+mimalloc = { version = "0.1", default-features = false }
+
+# Hardware detection
+raw-cpuid    = "11"
+nvml-wrapper = { version = "0.10", optional = true }
+opencl3      = { version = "0.9",  optional = true }
+
+# Errores
+anyhow    = "1"
+thiserror = "1"
+
+# Criptografía
+hmac      = "0.12"
+sha1      = "0.10"
+sha2      = "0.10"
+aes       = { version = "0.8", features = ["hazmat"] }
+pbkdf2    = "0.12"
+crc32fast = "1"
+
+# Utilidades
+uuid      = { version = "1", features = ["v4"] }
+toml      = "0.8"
+
+# Testing / Benchmarks
+criterion = { version = "0.5", features = ["html_reports"] }
+proptest  = "1"
+
+# Build
+bindgen     = "0.70"
+tonic-build = "0.12"
+
+[profile.release]
+opt-level     = 3
+lto           = "fat"
+codegen-units = 1
+panic         = "abort"
+strip         = true
+
+[profile.bench]
+opt-level = 3
+lto       = "thin"
+debug     = true

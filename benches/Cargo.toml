@@ -1,0 +1,26 @@
+[package]
+name    = "riftcrack-benches"
+version = "0.1.0"
+edition = "2021"
+
+[[bench]]
+name    = "cracking_speed"
+harness = false
+
+[[bench]]
+name    = "checkpoint_roundtrip"
+harness = false
+
+[[bench]]
+name    = "wordlist_io"
+harness = false
+
+[dev-dependencies]
+criterion  = { workspace = true }
+tempfile   = "3"
+tokio      = { workspace = true }
+
+[dependencies]
+crypto-core  = { path = "../crates/crypto-core" }
+checkpoint   = { path = "../crates/checkpoint" }
+wordgen      = { path = "../crates/wordgen" }
